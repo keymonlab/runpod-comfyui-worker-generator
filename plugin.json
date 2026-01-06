@@ -1,0 +1,21 @@
+{
+  "name": "runpod-comfyui-worker",
+  "version": "1.0.0",
+  "description": "Generate RunPod Serverless Worker from ComfyUI workflow JSON. Automatically creates Dockerfile, handler.py, and all necessary files for deployment.",
+  "author": "XiCON",
+  "repository": "https://github.com/xicon/runpod-comfyui-worker-generator",
+  "skills": [
+    {
+      "name": "comfyui-worker",
+      "description": "Analyze ComfyUI workflow JSON and generate complete RunPod Serverless Worker project with Dockerfile, handler, and deployment scripts.",
+      "prompt_file": "skills/comfyui-worker.md"
+    }
+  ],
+  "commands": [
+    {
+      "name": "generate-worker",
+      "description": "Generate RunPod ComfyUI Worker from workflow JSON file",
+      "prompt_file": "commands/generate-worker.md"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "input": {
+    "workflow": {
+      "58": {
+        "inputs": {
+          "value": "manga style, beautiful anime girl with long flowing hair, detailed eyes, school uniform, cherry blossoms background, soft lighting"
+        },
+        "class_type": "PrimitiveStringMultiline",
+        "_meta": {
+          "title": "Prompt"
+        }
+      },
+      "60": {
+        "inputs": {
+          "filename_prefix": "manga_output",
+          "images": [
+            "59:8",
+            0
+          ]
+        },
+        "class_type": "SaveImage",
+        "_meta": {
+          "title": "Save Image"
+        }
+      },
+      "61": {
+        "inputs": {
+          "string_a": "Japanese Manga Style",
+          "string_b": [
+            "58",
+            0
+          ],
+          "delimiter": ""
+        },
+        "class_type": "StringConcatenate",
+        "_meta": {
+          "title": "Concatenate"
+        }
+      },
+      "59:33": {
+        "inputs": {
+          "conditioning": [
+            "59:27",
+            0
+          ]
+        },
+        "class_type": "ConditioningZeroOut",
+        "_meta": {
+          "title": "ConditioningZeroOut"
+        }
+      },
+      "59:8": {
+        "inputs": {
+          "samples": [
+            "59:3",
+            0
+          ],
+          "vae": [
+            "59:29",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAE Decode"
+        }
+      },
+      "59:27": {
+        "inputs": {
+          "text": [
+            "61",
+            0
+          ],
+          "clip": [
+            "59:30",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Prompt)"
+        }
+      },
+      "59:13": {
+        "inputs": {
+          "width": 768,
+          "height": 1152,
+          "batch_size": 1
+        },
+        "class_type": "EmptySD3LatentImage",
+        "_meta": {
+          "title": "EmptySD3LatentImage"
+        }
+      },
+      "59:11": {
+        "inputs": {
+          "shift": 3,
+          "model": [
+            "59:35",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingAuraFlow",
+        "_meta": {
+          "title": "ModelSamplingAuraFlow"
+        }
+      },
+      "59:35": {
+        "inputs": {
+          "lora_name": "manga_z_img.safetensors",
+          "strength_model": 1,
+          "model": [
+            "59:28",
+            0
+          ]
+        },
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+          "title": "LoraLoaderModelOnly"
+        }
+      },
+      "59:28": {
+        "inputs": {
+          "unet_name": "z_image_turbo_bf16.safetensors",
+          "weight_dtype": "default"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "Load Diffusion Model"
+        }
+      },
+      "59:29": {
+        "inputs": {
+          "vae_name": "ae.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "Load VAE"
+        }
+      },
+      "59:30": {
+        "inputs": {
+          "clip_name": "qwen_3_4b.safetensors",
+          "type": "lumina2",
+          "device": "default"
+        },
+        "class_type": "CLIPLoader",
+        "_meta": {
+          "title": "Load CLIP"
+        }
+      },
+      "59:3": {
+        "inputs": {
+          "seed": 42,
+          "steps": 18,
+          "cfg": 1,
+          "sampler_name": "res_multistep",
+          "scheduler": "simple",
+          "denoise": 1,
+          "model": [
+            "59:11",
+            0
+          ],
+          "positive": [
+            "59:27",
+            0
+          ],
+          "negative": [
+            "59:33",
+            0
+          ],
+          "latent_image": [
+            "59:13",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      }
+    },
+    "timeout": 600
+  }
+}
